@@ -7,7 +7,7 @@ user_bp = Blueprint('user', __name__, url_prefix='/users')
 
 @user_bp.route('/')
 def list():
-    
+
     # データ取得
     users = User.select()
 
@@ -16,13 +16,14 @@ def list():
 
 @user_bp.route('/add', methods=['GET', 'POST'])
 def add():
-    
+
     if request.method == 'POST':
         name = request.form['name']
-        age = request.form['age']
-        User.create(name=name, age=age)
+        grade = request.form['grade']
+        goal_minutes = request.form['goal_minutes']
+        User.create(name=name, grade=grade, goal_minutes=goal_minutes)
         return redirect(url_for('user.list'))
-    
+
     return render_template('user_add.html')
 
 
@@ -34,7 +35,8 @@ def edit(user_id):
 
     if request.method == 'POST':
         user.name = request.form['name']
-        user.age = request.form['age']
+        user.grade = request.form['grade']
+        user.goal_minutes = request.form['goal_minutes']
         user.save()
         return redirect(url_for('user.list'))
 

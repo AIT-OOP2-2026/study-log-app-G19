@@ -18,7 +18,8 @@
             <tr>
                 <th>&nbsp;</th>
                 <th>名前</th>
-                <th>年齢</th>
+                <th>学年</th>
+                <th>1日の目標勉強時間</th>
             </tr>
         </thead>
         <tbody>
@@ -26,7 +27,8 @@
             <tr>
                 <td><a href="{{ url_for('user.edit', user_id=user.id) }}">編集</a></td>
                 <td>{{ user.name }}</td>
-                <td>{{ user.age }}</td>
+                <td>{{ user.grade }}年</td>
+                <td>{{ user.goal_minutes }}分</td>
             </tr>
             {% endfor %}
         </tbody>

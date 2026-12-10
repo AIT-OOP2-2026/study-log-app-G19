@@ -4,7 +4,6 @@ from models import subject
 # Blueprintの作成
 subject_bp = Blueprint('subject', __name__, url_prefix='/subjects')
 
-
 @subject_bp.route('/')
 def list():
     subjects = subject.select()
