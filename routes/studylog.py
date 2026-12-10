@@ -1,0 +1,43 @@
+from flask import Blueprint, render_template, request, redirect, url_for
+from models import StudyLog, User, subject
+from datetime import datetime
+
+# Blueprintの作成
+studylog_bp = Blueprint('studylog', __name__, url_prefix='/studylogs')
+
+
+@studylog_bp.route('/')
+def list():
+    studylogs = StudyLog.select()
+    return render_template('studylog_list.html', title='注文一覧', items=studylogs)
+
+
+@studylog_bp.route('/add', methods=['GET', 'POST'])
+def add():
+    if request.method == 'POST':
+        user_id = request.form['user_id']
+        subject_id = request.form['subject_id']
+        studylog_date = datetime.now()
+        StudyLog.create(user=user_id, subject=subject_id, studylog_date=studylog_date)
+        return redirect(url_for('studylog.list'))
+    
+    users = User.select()
+    subjects = subject.select()
+    return render_template('studylog_add.html', users=users, subjects=subjects)
+
+
+@studylog_bp.route('/edit/<int:studylog_id>', methods=['GET', 'POST'])
+def edit(studylog_id):
+    studylog = studylog.get_or_none(studylog.id == studylog_id)
+    if not studylog:
+        return redirect(url_for('studylog.list'))
+
+    if request.method == 'POST':
+        studylog.user = request.form['user_id']
+        studylog.subject = request.form['subject_id']
+        studylog.save()
+        return redirect(url_for('studylog.list'))
+
+    users = User.select()
+    subjects = subject.select()
+    return render_template('studylog_edit.html', studylog=studylog, users=users, subjects=subjects)
