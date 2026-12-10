@@ -2,32 +2,34 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <title>注文追加</title>
+    <title>学習記録追加</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
 </head>
 <body>
-    <h1>新しい注文を追加</h1>
+    <h1>新しい記録を追加</h1>
     <ul class="breadcrumb">
         <li><a href="{{ url_for('index') }}">HOME</a></li>
-        <li><a href="{{ url_for('studylog.list') }}">注文一覧</a></li>
-        <li>新規注文</li>
+        <li><a href="{{ url_for('studylog.list') }}">学習記録一覧</a></li>
+        <li>新規記録</li>
     </ul>
     
     <form action="{{ url_for('studylog.add') }}" method="post">
-        <label>ユーザー: 
+        <label>ユーザー:
             <select name="user_id" required>
                 {% for user in users %}
                     <option value="{{ user.id }}">{{ user.name }}</option>
                 {% endfor %}
             </select>
         </label><br>
-        <label>製品: 
+        <label>科目:
             <select name="subject_id" required>
                 {% for subject in subjects %}
                     <option value="{{ subject.id }}">{{ subject.name }}</option>
                 {% endfor %}
             </select>
         </label><br>
+        <label>学習時間（分）: <input type="number" name="study_minutes" min="1" step="5" required></label><br>
+        <label>学習日: <input type="date" name="study_date" required></label><br>
         <button type="submit">追加</button>
     </form>
 </body>

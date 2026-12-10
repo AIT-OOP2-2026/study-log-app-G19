@@ -9,6 +9,7 @@ subject_bp = Blueprint('subject', __name__, url_prefix='/subjects')
 @subject_bp.route('/')
 def list():
     subjects = Subject.select()
+
     return render_template(
         'subject_list.html',
         title='科目一覧',
@@ -21,6 +22,7 @@ def list():
 def add():
     if request.method == 'POST':
         name = request.form['name']
+
         field = request.form['field']
 
         Subject.create(name=name, field=field)
