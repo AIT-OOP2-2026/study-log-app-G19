@@ -25,14 +25,14 @@ def add():
 
 @subject_bp.route('/edit/<int:subject_id>', methods=['GET', 'POST'])
 def edit(subject_id):
-    subject = subject.get_or_none(subject.id == subject_id)
-    if not subject:
+    subject_obj = Subject.get_or_none(Subject.id == subject_id)
+    if not Subject:
         return redirect(url_for('subject.list'))
 
     if request.method == 'POST':
-        subject.name = request.form['name']
-        subject.price = request.form['price']
-        subject.save()
+        Subject.name = request.form['name']
+        Subject.price = request.form['price']
+        Subject.save()
         return redirect(url_for('subject.list'))
 
-    return render_template('subject_edit.html', subject=subject)
+    return render_template('subject_edit.html', subject=Subject)
