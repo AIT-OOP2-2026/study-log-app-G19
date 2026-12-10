@@ -15,7 +15,8 @@
 
     <form action="{{ url_for('user.edit', user_id=user.id) }}" method="post">
         <label>名前: <input type="text" name="name" value="{{ user.name }}" required></label><br>
-        <label>年齢: <input type="number" name="age" value="{{ user.age }}" required></label><br>
+        <label>学年: <input type="number" name="grade" value="{{ user.grade }}" min="1" max="6" required></label><br>
+        <label>1日の目標勉強時間（分）: <input type="number" name="goal_minutes" value="{{ user.goal_minutes }}" min="0" step="10" required></label><br>
         <button type="submit">保存</button>
     </form>
 </body>
