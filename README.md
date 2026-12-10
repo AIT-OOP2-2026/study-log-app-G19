@@ -5,7 +5,7 @@
 
 | 役割 | 学籍番号 | GitHub ID | 担当機能（データ） | 主な担当ファイル |
 | :--- | :--- | :--- | :--- | :--- |
-| リーダー | k25147 | yumenon-alt | リポジトリ管理・全体設計・PRレビュー |README.md|
+| リーダー | k25147 | yumenon-alt | リポジトリ管理・全体設計・PRレビュー |`README.md`|
 | メンバー | k25061 | almondchocola10-svg | ユーザー（User）の登録・一覧・編集 | `models/user.py`, `routes/user.py`, `templates/user_.html` |
 | メンバー | k25141 | HikaYoko141 | 科目・タスク（Subject）の登録・一覧・編集 | `models/product.py`, `routes/product.py`, `templates/product_.html` |
 | メンバー | k25142 | 142Hikaru | 学習記録（StudyLog）の登録・一覧・編集 | `models/order.py`, `routes/order.py`, `templates/order_.html` |
