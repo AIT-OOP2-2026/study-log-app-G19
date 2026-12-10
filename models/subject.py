@@ -1,9 +1,9 @@
-from peewee import Model, CharField, DecimalField
+from peewee import Model, CharField
 from .db import db
 
 class Subject(Model):
     name = CharField()
-    price = DecimalField()
+    field = CharField()
 
     class Meta:
         database = db
