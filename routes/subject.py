@@ -1,12 +1,12 @@
 from flask import Blueprint, render_template, request, redirect, url_for
-from models import subject
+from models import Subject
 
 # Blueprintの作成
 subject_bp = Blueprint('subject', __name__, url_prefix='/subjects')
 
 @subject_bp.route('/')
 def list():
-    subjects = subject.select()
+    subjects = Subject.select()
     return render_template('subject_list.html', title='製品一覧', items=subjects)
 
 
@@ -17,7 +17,7 @@ def add():
     if request.method == 'POST':
         name = request.form['name']
         price = request.form['price']
-        subject.create(name=name, price=price)
+        Subject.create(name=name, price=price)
         return redirect(url_for('subject.list'))
     
     return render_template('subject_add.html')

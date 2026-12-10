@@ -2,24 +2,25 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <title>データ一覧</title>
+    <title>学習記録一覧</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
 </head>
 <body>
     <h1>{{ title }}</h1>
     <ul class="breadcrumb">
         <li><a href="{{ url_for('index') }}">HOME</a></li>
-        <li><a href="{{ url_for('studylog.list') }}">注文一覧</a></li>
+        <li><a href="{{ url_for('studylog.list') }}">学習記録一覧</a></li>
     </ul>
 
-    <a href="{{ url_for('studylog.add') }}">新規注文追加</a>
+    <a href="{{ url_for('studylog.add') }}">新規記録追加</a>
     <table>
         <thead>
             <tr>
                 <th>&nbsp;</th>
                 <th>ユーザー</th>
-                <th>製品</th>
-                <th>注文日</th>
+                <th>科目ID</th>
+                <th>学習時間（分）</th>
+                <th>学習日</th>
             </tr>
         </thead>
         <tbody>
@@ -28,7 +29,8 @@
                 <td><a href="{{ url_for('studylog.edit', studylog_id=studylog.id) }}">編集</a></td>
                 <td>{{ studylog.user.name }}</td>
                 <td>{{ studylog.subject.name }}</td>
-                <td>{{ studylog.studylog_date }}</td>
+                <td>{{ studylog.study_minutes }}</td>
+                <td>{{ studylog.study_date }}</td>
             </tr>
             {% endfor %}
         </tbody>
