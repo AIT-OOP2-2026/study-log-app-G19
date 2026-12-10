@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>科目一覧</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
+</head>
+<body>
+    <h1>科目一覧</h1>
+
+    <ul class="breadcrumb">
+        <li><a href="{{ url_for('index') }}">HOME</a></li>
+        <li>科目一覧</li>
+    </ul>
+
+    <p>
+        <a href="{{ url_for('subject.add') }}">新しい科目を追加</a>
+    </p>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>科目名</th>
+            <th>分野</th>
+            <th>操作</th>
+        </tr>
+
+        {% for subject in items %}
+        <tr>
+            <td>{{ subject.id }}</td>
+            <td>{{ subject.name }}</td>
+            <td>{{ subject.field }}</td>
+            <td>
+                <a href="{{ url_for('subject.edit', subject_id=subject.id) }}">編集</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
