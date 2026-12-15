@@ -32,16 +32,18 @@ def add():
 
 @studylog_bp.route('/edit/<int:studylog_id>', methods=['GET', 'POST'])
 def edit(studylog_id):
-    studylog = studylog.get_or_none(studylog.id == studylog_id)
-    if not studylog:
+    log = StudyLog.get_or_none(StudyLog.id == studylog_id)
+    if not log:
         return redirect(url_for('studylog.list'))
 
     if request.method == 'POST':
-        studylog.user = request.form['user_id']
-        studylog.subject = request.form['subject_id']
-        studylog.save()
+        log.user = request.form['user_id']
+        log.subject = request.form['subject_id']
+        log.study_minutes = request.form['study_minutes']
+        log.study_date = request.form['study_date']
+        log.save()
         return redirect(url_for('studylog.list'))
 
     users = User.select()
     subjects = Subject.select()
-    return render_template('studylog_edit.html', studylog=studylog, users=users, subjects=subjects)
+    return render_template('studylog_edit.html', studylog=log, users=users, subjects=subjects)
