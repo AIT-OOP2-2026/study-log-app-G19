@@ -1,5 +1,5 @@
 from flask import Blueprint, render_template, request, redirect, url_for
-from models import Subject
+from models import Subject, StudyLog
 
 # Blueprintの作成
 subject_bp = Blueprint('subject', __name__, url_prefix='/subjects')
@@ -46,5 +46,25 @@ def edit(subject_id):
         subject.save()
 
         return redirect(url_for('subject.list'))
+    
+    error = request.args.get('error')
 
-    return render_template('subject_edit.html', subject=subject)
+    return render_template('subject_edit.html', subject=subject, error=error)
+
+# 科目削除（関連する学習記録も削除）
+@subject_bp.route('/delete/<int:subject_id>', methods=['POST'])
+def delete(subject_id):
+    subject = Subject.get_or_none(Subject.id == subject_id)
+
+    if not subject:
+        return redirect(url_for('subject.list'))
+
+    # この科目を使用している学習記録をすべて削除
+    StudyLog.delete().where(
+        StudyLog.subject == subject
+    ).execute()
+
+    # 科目を削除
+    subject.delete_instance()
+
+    return redirect(url_for('subject.list'))

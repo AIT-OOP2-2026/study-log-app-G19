@@ -26,5 +26,11 @@
         </label><br>
         <button type="submit">保存</button>
     </form>
+    
+    <form action="{{ url_for('subject.delete', subject_id=subject.id) }}"
+      method="post"
+      onsubmit="return confirm('この科目と、この科目に関連する学習記録をすべて削除します。よろしいですか？');">
+        <button type="submit">削除</button>
+    </form>
 </body>
 </html>
