@@ -1,5 +1,5 @@
 from flask import Flask, render_template
-from models import initialize_database
+from models import initialize_database, User  # ← User を追加
 from routes import blueprints
 
 app = Flask(__name__)
@@ -14,7 +14,8 @@ for blueprint in blueprints:
 # ホームページのルート
 @app.route('/')
 def index():
-    return render_template('index.html')
+    users = User.select()  # ← ユーザー一覧を取得
+    return render_template('index.html', users=users)  # ← テンプレートに渡す
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=8080, debug=True)
