@@ -1,6 +1,5 @@
 from flask import Blueprint, render_template, request, redirect, url_for
 from models import StudyLog, User, Subject
-from datetime import datetime
 
 # Blueprintの作成
 studylog_bp = Blueprint('studylog', __name__, url_prefix='/studylogs')
