@@ -41,3 +41,12 @@ def edit(user_id):
         return redirect(url_for('user.list'))
 
     return render_template('user_edit.html', user=user)
+
+
+@user_bp.route('/delete/<int:user_id>', methods=['POST'])
+def delete(user_id):
+    user = User.get_or_none(User.id == user_id)
+    if user:
+        # recursive=True で、このユーザーの学習記録もまとめて削除する
+        user.delete_instance(recursive=True)
+    return redirect(url_for('user.list'))
