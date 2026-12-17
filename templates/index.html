@@ -4,13 +4,62 @@
     <meta charset="UTF-8">
     <title>学習時間管理アプリ</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
+    <!-- グラフ描画用ライブラリ Chart.js（CDN読み込みなのでインストール不要） -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-    <h1>学習時間管理アプリ</h1>
-    <ul>
-      <li><a href="{{ url_for('user.list') }}">ユーザー</a></li>
-      <li><a href="{{ url_for('subject.list') }}">科目</a></li>
-      <li><a href="{{ url_for('studylog.list') }}">学習記録</a></li>
-    </ul>
+    <div style="display: flex; gap: 24px; padding: 20px;">
+        <!-- 左サイドバー（メニュー） -->
+        <nav style="width: 200px; flex-shrink: 0;">
+            <h1>学習時間管理アプリ</h1>
+            <ul>
+                <li><a href="{{ url_for('user.list') }}">ユーザー</a></li>
+                <li><a href="{{ url_for('subject.list') }}">科目</a></li>
+                <li><a href="{{ url_for('studylog.list') }}">学習記録</a></li>
+            </ul>
+        </nav>
+
+        <!-- 右メインエリア（ダッシュボード） -->
+        <main style="flex: 1;">
+            <!-- 右上のユーザー選択バー -->
+            <div style="display: flex; justify-content: flex-end; align-items: center; margin-bottom: 16px;">
+                <label for="userSelect" style="margin-right: 8px; font-weight: bold;">表示するユーザー：</label>
+                <select id="userSelect" style="padding: 6px 12px; border-radius: 6px; border: 1px solid #ccc;">
+                    <option value="">全員</option>
+                    {% for user in users %}
+                    <option value="{{ user.id }}">{{ user.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- グラフ・ランキング配置グリッド -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <!-- 1.　日毎の勉強時間（縦棒グラフ） -->
+                <section style="border: 1px solid #ccc; padding: 16px; border-radius: 8px;">
+                    <h2>日毎の勉強時間</h2>
+                    <canvas id="dailyChart"></canvas>
+                </section>
+
+                <!-- 2. 教科ごとの勉強時間割合（円グラフ） -->
+                <section style="border: 1px solid #ccc; padding: 16px; border-radius: 8px;">
+                    <h2>教科ごとの勉強時間割合</h2>
+                    <canvas id="subjectChart"></canvas>
+                </section>
+
+                <!-- 3. 勉強時間ランキング -->
+                <section style="grid-column: 1 / -1; border: 1px solid #ccc; padding: 16px; border-radius: 8px;">
+                    <h2>勉強時間ランキング</h2>
+                    <div id="rankingArea">
+                        <p>読み込み中...</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- 3人がそれぞれ作るJSファイルを読み込み -->
+    <script src="{{ url_for('static', filename='js/daily_chart.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/subject_chart.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/ranking.js') }}"></script>
 </body>
 </html>
