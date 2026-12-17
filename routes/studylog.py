@@ -46,3 +46,10 @@ def edit(studylog_id):
     users = User.select()
     subjects = Subject.select()
     return render_template('studylog_edit.html', studylog=log, users=users, subjects=subjects)
+
+@studylog_bp.route('/delete/<int:studylog_id>', methods=['POST'])
+def delete(studylog_id):
+    log = StudyLog.get_or_none(StudyLog.id == studylog_id)
+    if log:
+        log.delete_instance()
+    return redirect(url_for('studylog.list'))
