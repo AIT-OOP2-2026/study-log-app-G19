@@ -11,9 +11,7 @@
             datasets: [{
                 label: '勉強時間（分）',
                 data: [],
-                borderColor: 'rgb(54, 162, 235)',
-                backgroundColor: 'rgba(54, 162, 235, 0.2)',
-                // tension: 0.2
+                backgroundColor: 'rgba(70, 190, 75, 0.6)',
             }]
         },
         options: {
