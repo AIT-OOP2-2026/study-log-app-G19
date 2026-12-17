@@ -25,7 +25,6 @@
             <div style="display: flex; justify-content: flex-end; align-items: center; margin-bottom: 16px;">
                 <label for="userSelect" style="margin-right: 8px; font-weight: bold;">表示するユーザー：</label>
                 <select id="userSelect" style="padding: 6px 12px; border-radius: 6px; border: 1px solid #ccc;">
-                    <option value="">全員</option>
                     {% for user in users %}
                     <option value="{{ user.id }}">{{ user.name }}</option>
                     {% endfor %}
